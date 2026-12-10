@@ -19,7 +19,7 @@ export function useDevices() {
   }, []);
 
   const setStatus = useCallback(async (device, status) => {
-    const usage = status === "ON" ? (device.usage === 0 ? 100 : device.usage) : 0;
+    const usage = status === "ON" ? device.rating : 0;
     await updateDevice(device.id, status, usage);
     setDevices((prev) =>
       prev.map((d) => (d.id === device.id ? { ...d, status, usage } : d))

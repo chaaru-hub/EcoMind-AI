@@ -1,12 +1,32 @@
+import { useState } from "react";
 import { LuSparkles } from "react-icons/lu";
 
 import EnergyChart from "../components/EnergyChart";
 import { useEnergy } from "../hooks/useEnergy";
+import { useDevices } from "../hooks/useDevices";
+import { getAdvice } from "../services/api";
 import StatCard from "../components/StatCard";
 
 function Analytics() {
   const energy = useEnergy();
   const peak = energy.reduce((a, b) => (b.usage > a.usage ? b : a), energy[0]);
+
+  const { online } = useDevices();
+  const top = Math.max(0, ...online.map((d) => d.usage));
+  const biggest = online.filter((d) => d.usage === top);
+
+  const [advice, setAdvice] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  async function askForAdvice() {
+    setLoading(true);
+    try {
+      setAdvice((await getAdvice()).recommendation);
+    } catch {
+      setAdvice("Couldn't get advice from the AI. Try again in a moment.");
+    }
+    setLoading(false);
+  }
 
   return (
     <div className="page">
@@ -74,14 +94,22 @@ function Analytics() {
           </div>
           <div className="insight">
             <span className="caption">Biggest consumer</span>
-            <strong>Air Conditioner</strong>
+            <strong>
+              {biggest.length === 0
+                ? "Nothing is on"
+                : biggest.length === 1
+                  ? `${biggest[0].name} · ${top} W`
+                  : `${biggest.length} devices tied at ${top} W`}
+            </strong>
           </div>
           <div className="insight highlight">
             <span className="caption">Recommendation</span>
-            <p>
-              Run the AC one hour less each day to save about{" "}
-              <strong className="num">₹350</strong> a month.
+            <p aria-live="polite">
+              {advice || "Get a tip based on your devices and this week's usage."}
             </p>
+            <button type="button" className="btn small" onClick={askForAdvice} disabled={loading}>
+              {loading ? "Thinking…" : advice ? "Another tip" : "Get AI advice"}
+            </button>
           </div>
         </section>
       </div>

@@ -27,6 +27,10 @@ The platform combines an interactive dashboard, energy analytics, smart device m
 - 📈 Weekly Energy Analytics
 - 🔌 Smart Device Monitoring & Control
 - 🤖 AI-Powered Energy Assistant
+- 🗣️ Device Control by Chat
+- 🎙️ Voice Commands (mic button on the AI Assistant page)
+- 🧾 Bill Upload with AI Reading (saved in your browser)
+- ✨ AI Recommendation on Analytics
 - 💰 Monthly Electricity Bill Prediction
 - 🌱 Carbon Emission Tracking
 - 📜 Energy History
@@ -52,7 +56,7 @@ The platform combines an interactive dashboard, energy analytics, smart device m
 
 ## Artificial Intelligence
 - Groq API
-- Llama 3.3 70B Versatile
+- OpenAI gpt-oss-120b (open-weight model, served by Groq)
 
 ## Data Storage
 - JSON
@@ -336,7 +340,7 @@ Users can ask questions such as:
 - Give me energy-saving tips.
 - How can I reduce carbon emissions?
 
-The AI assistant provides intelligent recommendations using the Groq API and Llama 3.3 model.
+The AI assistant provides intelligent recommendations using the Groq API and the gpt-oss-120b model. It sees the current devices and weekly usage, and can switch devices on or off when asked (tool calling).
 
 ---
 

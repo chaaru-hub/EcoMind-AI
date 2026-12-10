@@ -662,3 +662,112 @@
     height: 340px;
   }
 }
+
+.msg-changes {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 0.9em;
+  opacity: 0.8;
+}
+
+.insight .btn {
+  align-self: flex-start;
+}
+
+/* ---------- Bills ---------- */
+
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 36px 20px;
+  text-align: center;
+  border: 2px dashed var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+  cursor: pointer;
+}
+
+.dropzone:hover,
+.dropzone:focus-within {
+  border-color: var(--volt);
+}
+
+.dropzone.busy {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.dropzone svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* still reachable by keyboard */
+.dropzone input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.bill-list {
+  display: grid;
+  gap: 14px;
+}
+
+.bill {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.bill-photo {
+  width: 120px;
+  height: 150px;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+
+.bill-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bill-photo.open {
+  width: 100%;
+  height: auto;
+}
+
+.bill-form {
+  flex: 1 1 260px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bill-name {
+  overflow-wrap: anywhere;
+}
+
+.bill-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.bill-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chat-input .btn.mic.on {
+  background: var(--bad);
+  border-color: var(--bad);
+  color: #0a0a0b;
+}

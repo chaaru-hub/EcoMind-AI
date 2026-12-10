@@ -7,6 +7,7 @@ import {
   LuHistory,
   LuSettings,
   LuMessageCircle,
+  LuReceipt,
 } from "react-icons/lu";
 
 const LINKS = [
@@ -14,6 +15,7 @@ const LINKS = [
   { to: "/analytics", label: "Analytics", icon: LuChartColumn },
   { to: "/devices", label: "Devices", icon: LuCpu },
   { to: "/history", label: "History", icon: LuHistory },
+  { to: "/bills", label: "Bills", icon: LuReceipt },
   { to: "/ai", label: "AI Assistant", icon: LuMessageCircle },
   { to: "/settings", label: "Settings", icon: LuSettings },
 ];
