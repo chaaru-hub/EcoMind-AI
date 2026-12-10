@@ -163,7 +163,8 @@ function Devices() {
                 <th>Device</th>
                 <th>Category</th>
                 <th>Device ID</th>
-                <th className="num-cell">Load</th>
+                <th className="num-cell">Rated</th>
+                <th className="num-cell">Load now</th>
                 <th>Status</th>
                 <th aria-label="Action" />
               </tr>
@@ -171,12 +172,12 @@ function Devices() {
             <tbody key={filter} className="rows-in">
               {loading && (
                 <tr>
-                  <td colSpan={6} className="empty-row">Loading devices…</td>
+                  <td colSpan={7} className="empty-row">Loading devices…</td>
                 </tr>
               )}
               {!loading && visible.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="empty-row">No devices match this search.</td>
+                  <td colSpan={7} className="empty-row">No devices match this search.</td>
                 </tr>
               )}
               {visible.map((d, i) => (
@@ -189,6 +190,7 @@ function Devices() {
                   </td>
                   <td>{deviceCategory(d.icon)}</td>
                   <td>#EM-{String(d.id).padStart(3, "0")}</td>
+                  <td className="num-cell">{d.rating} W</td>
                   <td className="num-cell">{d.usage} W</td>
                   <td>
                     <span className={`status ${d.status === "ON" ? "on" : "off"}`}>

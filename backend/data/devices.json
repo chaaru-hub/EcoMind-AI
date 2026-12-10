@@ -4,83 +4,95 @@
     "icon": "light",
     "name": "Living Room Light",
     "status": "ON",
-    "usage": 100
+    "usage": 18,
+    "rating": 18
   },
   {
     "id": 2,
     "icon": "light",
     "name": "Bedroom Light",
     "status": "OFF",
-    "usage": 0
+    "usage": 0,
+    "rating": 12
   },
   {
     "id": 3,
     "icon": "light",
     "name": "Kitchen Light",
     "status": "ON",
-    "usage": 100
+    "usage": 24,
+    "rating": 24
   },
   {
     "id": 4,
     "icon": "ac",
     "name": "Air Conditioner",
     "status": "ON",
-    "usage": 100
+    "usage": 1500,
+    "rating": 1500
   },
   {
     "id": 5,
     "icon": "fan",
     "name": "Ceiling Fan",
     "status": "OFF",
-    "usage": 0
+    "usage": 0,
+    "rating": 75
   },
   {
     "id": 6,
     "icon": "tv",
     "name": "Smart TV",
     "status": "OFF",
-    "usage": 0
+    "usage": 0,
+    "rating": 120
   },
   {
     "id": 7,
     "icon": "pc",
     "name": "Gaming PC",
     "status": "ON",
-    "usage": 100
+    "usage": 450,
+    "rating": 450
   },
   {
     "id": 8,
     "icon": "laptop",
     "name": "Work Laptop",
     "status": "OFF",
-    "usage": 0
+    "usage": 0,
+    "rating": 65
   },
   {
     "id": 9,
     "icon": "fridge",
     "name": "Refrigerator",
     "status": "OFF",
-    "usage": 0
+    "usage": 0,
+    "rating": 180
   },
   {
     "id": 10,
     "icon": "washing",
     "name": "Washing Machine",
     "status": "ON",
-    "usage": 100
+    "usage": 500,
+    "rating": 500
   },
   {
     "id": 11,
     "icon": "microwave",
     "name": "Microwave Oven",
     "status": "ON",
-    "usage": 100
+    "usage": 1100,
+    "rating": 1100
   },
   {
     "id": 12,
     "icon": "router",
     "name": "Wi-Fi Router",
     "status": "OFF",
-    "usage": 0
+    "usage": 0,
+    "rating": 10
   }
 ]
